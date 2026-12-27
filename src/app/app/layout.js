@@ -89,7 +89,7 @@ export default function AppLayout({ children }) {
     try {
       const parsed = JSON.parse(storedUser);
       if (parsed.email) setUserEmail(parsed.email);
-      adminFlag = parsed.is_admin === true || parsed.role === 'admin' || parsed.email === 'gurkansenturk@admin.com';
+      adminFlag = parsed.is_admin === true || parsed.role === 'admin';
       setIsAdmin(adminFlag);
 
       // Route Guard for Normal Users: Only restrict /app/admin
