@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Brain, Mail, Lock, User, ArrowRight, Sparkles, AlertCircle, CheckCircle, Shield, Key } from 'lucide-react';
+import { Brain, Mail, Lock, User, ArrowRight, Sparkles, AlertCircle, CheckCircle, Key } from 'lucide-react';
 import { getBackendUrl, clearAllUserStorage, getUserId } from '@/lib/api';
 
 export default function AuthPage() {
@@ -38,37 +38,6 @@ export default function AuthPage() {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
-    }
-  };
-
-  const handleQuickAdminLogin = async () => {
-    setLoading(true);
-    setError(null);
-    setSuccessMessage(null);
-    const backendUrl = getBackendUrl();
-    try {
-      const response = await fetch(`${backendUrl}/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: "gurkansenturk@admin.com",
-          password: "admin123"
-        })
-      });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.message || "Admin login failed");
-      }
-      localStorage.setItem('journal_auth_token', data.token);
-      localStorage.setItem('journal_auth_user', JSON.stringify(data.user || { email: "gurkansenturk@admin.com", is_admin: true, role: 'admin' }));
-      setSuccessMessage("Admin login successful! Redirecting...");
-      setTimeout(() => {
-        router.push('/app/admin');
-      }, 600);
-    } catch (err) {
-      setError(err.message || "Admin login failed");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -124,7 +93,7 @@ export default function AuthPage() {
         }
         setSuccessMessage("Success! Redirecting to workspace...");
         
-        const isAdminUser = data.user?.is_admin === true || data.user?.role === 'admin' || data.user?.email === 'gurkansenturk@admin.com';
+        const isAdminUser = data.user?.is_admin === true || data.user?.role === 'admin';
         setTimeout(() => {
           if (isAdminUser) {
             router.push('/app/admin');
@@ -350,21 +319,6 @@ export default function AuthPage() {
                 </>
               )}
             </button>
-
-            {/* Admin Demo Helper */}
-            {isLogin && (
-              <div className="pt-3 border-t border-slate-200/50 dark:border-slate-800/50">
-                <button
-                  type="button"
-                  onClick={handleQuickAdminLogin}
-                  disabled={loading}
-                  className="w-full py-2.5 px-4 bg-slate-100/60 dark:bg-slate-950/40 hover:bg-slate-200/80 dark:hover:bg-slate-950 border border-slate-200 dark:border-slate-800/80 text-slate-650 dark:text-slate-350 hover:text-slate-900 dark:hover:text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer group"
-                >
-                  <Shield className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400 group-hover:scale-110 transition-transform" />
-                  <span>Hızlı Admin Demo Girişi</span>
-                </button>
-              </div>
-            )}
           </form>
         </div>
 
